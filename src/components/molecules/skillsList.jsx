@@ -16,8 +16,10 @@ import {
     SpringIcon,
     FastAPIIcon,
     FlaskIcon,
-    NodeIcon
+    NodeIcon,
+    CSharpIcon
 } from '../atoms/techIcons';
+import {AiOutlineDotNet} from "react-icons/ai";
 
 const SkillsList = ({ size = 100 }) => {
     const skills = [
@@ -37,6 +39,8 @@ const SkillsList = ({ size = 100 }) => {
         { icon: <FastAPIIcon size={size} />, name: 'FastAPI', url: 'https://fastapi.tiangolo.com' },
         { icon: <FlaskIcon size={size} />, name: 'Flask', url: 'https://flask.palletsprojects.com' },
         { icon: <NodeIcon size={size} />, name: 'Node JS', url: 'https://nodejs.org' },
+        { icon: <AiOutlineDotNet size={size} />, name: '.NET', url: 'http://dotnet.microsoft.com'},
+        { icon: <CSharpIcon size={size} />, name: 'C#', url: 'http://dotnet.microsoft.com'}
     ];
 
     return (

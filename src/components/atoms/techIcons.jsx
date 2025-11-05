@@ -12,6 +12,25 @@ export const CIcon = ({ size = 100 }) => (
     </svg>
 );
 
+export const CSharpIcon = ({ size = 100 }) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="22" fill="#68217A" />
+        <text
+            x="50%"
+            y="50%"
+            dominantBaseline="middle"
+            textAnchor="middle"
+            fontFamily="Arial, Helvetica, sans-serif"
+            fontSize="24"
+            fill="#fff"
+            fontWeight="bold"
+        >
+            C#
+        </text>
+    </svg>
+);
+
+
 
 export const HtmlIcon = ({ size = 100 }) => (
     <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 48 48">
