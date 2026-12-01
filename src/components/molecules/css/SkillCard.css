@@ -1,0 +1,48 @@
+.skill-card {
+    background: #10131b;
+    border: 1px solid #1f2433;
+    border-radius: 20px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    box-sizing: border-box;
+}
+
+.skill-card-span-5 { grid-column: span 5; }
+.skill-card-span-6 { grid-column: span 6; }
+.skill-card-span-7 { grid-column: span 7; }
+.skill-card-span-12 { grid-column: span 12; }
+
+.skill-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.skill-card-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.skill-card-count {
+    font-size: 13px;
+    color: #9aa3b8;
+    font-variant-numeric: tabular-nums;
+}
+
+.skill-card-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 900px) {
+    .skill-card-span-5,
+    .skill-card-span-6,
+    .skill-card-span-7 {
+        grid-column: 1 / -1;
+    }
+}
