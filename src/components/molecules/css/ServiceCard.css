@@ -1,0 +1,70 @@
+.service-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 28px;
+    background: #0f121a;
+    border: 1px solid #1f2433;
+    border-radius: 24px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.service-card:hover {
+    border-color: #8b93ff;
+    transform: translateY(-2px);
+}
+
+.service-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.service-card-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #ffffff;
+}
+
+.service-card-summary {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #9aa3b8;
+}
+
+.service-card-bullets {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.service-card-bullet {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #d5d9e4;
+}
+
+.service-card-bullet-dot {
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.service-card-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}

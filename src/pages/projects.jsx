@@ -1,4 +1,3 @@
-// pages/projects.tsx
 import React from 'react';
 import ProjectSection from "../components/molecules/ProjectSection";
 
