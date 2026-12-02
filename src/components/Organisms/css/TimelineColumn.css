@@ -1,0 +1,30 @@
+.timeline-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.timeline-column-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 8px;
+}
+
+.timeline-column-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.timeline-column-count {
+    font-size: 13px;
+    color: #6b7488;
+}
+
+.timeline-column-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}

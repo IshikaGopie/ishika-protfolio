@@ -1,0 +1,75 @@
+.timeline-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    box-sizing: border-box;
+    padding: 24px 28px;
+    background: #0f121a;
+    border: 1px solid #1f2433;
+    border-radius: 24px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.timeline-card:hover {
+    border-color: #8b93ff;
+    transform: translateY(-2px);
+}
+
+.timeline-card:focus-visible {
+    outline: 2px solid #8b93ff;
+    outline-offset: 3px;
+}
+
+.timeline-card-logo {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: #161a26;
+    border: 1px solid #232938;
+    border-radius: 16px;
+}
+
+.timeline-card-logo img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.timeline-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.timeline-card-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.timeline-card-subtitle {
+    margin: 0;
+    font-size: 15px;
+    color: #9aa3b8;
+}
+
+.timeline-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.timeline-card-years {
+    font-size: 13px;
+    color: #9aa3b8;
+}
