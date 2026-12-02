@@ -1,111 +1,54 @@
-.contact-container {
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 24px !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
+.contact-section {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 72px 48px;
+    color: #ffffff;
 }
 
-.contact-title {
-    font-size: 2.5rem !important;
-    margin-bottom: 2rem !important;
-    text-align: left !important;
-    animation: fadeIn 1s ease-in !important;
-    background: linear-gradient(120deg, #7928CA, #FF0080) !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    background-clip: text !important;
-    width: 100% !important;
-    padding: 0 !important;
-}
-
-.form-wrapper {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-.contact-container {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+.contact-inner {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 2rem;
 }
 
-.contact-content {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+.contact-header {
+    margin-bottom: 48px;
 }
 
-.form-wrapper {
-    flex: 1;
+.contact-heading {
+    margin: 0 0 12px;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
 }
 
-.personal-info-wrapper {
-    flex: 1;
-    display: flex;
-    justify-content: flex-end;
+.contact-heading-accent {
+    color: #8b93ff;
 }
 
-@media (min-width: 992px) {
-    .contact-content {
-        flex-direction: row;
-        gap: 4rem;
+.contact-subheading {
+    max-width: 520px;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #9aa3b8;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
     }
+}
 
-    .personal-info-wrapper {
-        position: sticky;
-        top: 2rem;
-        align-self: flex-start;
+@media (max-width: 640px) {
+    .contact-section {
+        padding: 48px 20px;
     }
-}
-
-.contact-title {
-    font-size: 2.5rem !important;
-    margin-bottom: 2rem !important;
-    text-align: center !important;
-    animation: fadeIn 1s ease-in !important;
-    background: linear-gradient(120deg, #7928CA, #FF0080) !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    background-clip: text !important;
-    width: 100% !important;
-    padding: 0 !important;
-}
-
-.form-wrapper {
-    width: 100% !important;
-    max-width: 100% !important;
-}
-
-/* Force form alignment */
-.ant-form {
-    margin: 0 !important;
-    width: 100% !important;
-}
-
-.ant-form-item {
-    text-align: left !important;
-    margin-right: 0 !important;
-    margin-left: 0 !important;
-}
-
-.ant-form-item-label {
-    text-align: left !important;
-}
-
-.ant-form-item-control {
-    text-align: left !important;
-    max-width: 100% !important;
-}
-
-.ant-input,
-.ant-input-affix-wrapper,
-.ant-input-textarea {
-    width: 100% !important;
-    max-width: 100% !important;
 }

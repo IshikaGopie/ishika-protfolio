@@ -1,123 +1,137 @@
-import React from 'react';
-import { Form, Input, Button, message } from 'antd';
-import { UserOutlined, MailOutlined } from '@ant-design/icons';
+import React, { useState } from 'react';
+import PropTypes from 'prop-types';
+import TextField from '../atoms/TextField';
+import Button from '../atoms/Button';
 import './css/ContactForm.css';
 
-const { TextArea } = Input;
+const INITIAL_VALUES = { firstName: '', lastName: '', email: '', message: '' };
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const validate = (values) => {
+    const errors = {};
+
+    if (!values.firstName.trim()) errors.firstName = 'Please enter your first name.';
+    if (!values.lastName.trim()) errors.lastName = 'Please enter your last name.';
+
+    if (!values.email.trim()) {
+        errors.email = 'Please enter your email.';
+    } else if (!EMAIL_PATTERN.test(values.email.trim())) {
+        errors.email = 'Please enter a valid email address.';
+    }
+
+    if (!values.message.trim()) {
+        errors.message = 'Please enter a message.';
+    } else if (values.message.trim().length < 10) {
+        errors.message = 'Message must be at least 10 characters long.';
+    }
+
+    return errors;
+};
 
 const ContactForm = ({ onSubmit }) => {
-    const [form] = Form.useForm();
+    const [values, setValues] = useState(INITIAL_VALUES);
+    const [touched, setTouched] = useState({});
+    const [status, setStatus] = useState('idle');
 
-    const onFinish = async (values) => {
+    const errors = validate(values);
+    const errorFor = (name) => (touched[name] ? errors[name] : '');
+
+    const handleChange = (event) => {
+        const { name, value } = event.target;
+        setValues((prev) => ({ ...prev, [name]: value }));
+        if (status === 'success' || status === 'error') setStatus('idle');
+    };
+
+    const handleBlur = (event) => {
+        const { name } = event.target;
+        setTouched((prev) => ({ ...prev, [name]: true }));
+    };
+
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+        setTouched({ firstName: true, lastName: true, email: true, message: true });
+        if (Object.keys(errors).length > 0) return;
+
+        setStatus('sending');
         try {
             await onSubmit(values);
-            message.success('Message sent successfully!');
-            form.resetFields();
+            setStatus('success');
+            setValues(INITIAL_VALUES);
+            setTouched({});
         } catch (error) {
-            message.error('Failed to send message. Please try again.');
             console.error('Form submission error:', error);
+            setStatus('error');
         }
     };
 
     return (
-        <Form
-            form={form}
-            layout="vertical"
-            onFinish={onFinish}
-            className="contact-form"
-            size="large"
-        >
-            <div className="form-row">
-                <Form.Item
+        <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            <div className="contact-form-row">
+                <TextField
+                    id="firstName"
                     name="firstName"
-                    label="First Name"
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Please input your first name!',
-                        },
-                    ]}
-                    style={{ flex: 1, marginRight: '16px' }}
-                >
-                    <Input
-                        prefix={<UserOutlined />}
-                        placeholder="First Name"
-                    />
-                </Form.Item>
-
-                <Form.Item
-                    name="lastName"
-                    label="Last Name"
-                    rules={[
-                        {
-                            required: true,
-                            message: 'Please input your last name!',
-                        },
-                    ]}
-                    style={{ flex: 1 }}
-                >
-                    <Input
-                        prefix={<UserOutlined />}
-                        placeholder="Last Name"
-                    />
-                </Form.Item>
-            </div>
-
-            <Form.Item
-                name="email"
-                label="Email"
-                rules={[
-                    {
-                        type: 'email',
-                        message: 'The input is not a valid email!',
-                    },
-                    {
-                        required: true,
-                        message: 'Please input your email!',
-                    },
-                ]}
-            >
-                <Input
-                    prefix={<MailOutlined />}
-                    placeholder="Email"
-                    type="email"
+                    label="First name"
+                    placeholder="First name"
+                    autoComplete="given-name"
+                    value={values.firstName}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    error={errorFor('firstName')}
                 />
-            </Form.Item>
-
-            <Form.Item
+                <TextField
+                    id="lastName"
+                    name="lastName"
+                    label="Last name"
+                    placeholder="Last name"
+                    autoComplete="family-name"
+                    value={values.lastName}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    error={errorFor('lastName')}
+                />
+            </div>
+            <TextField
+                id="email"
+                name="email"
+                type="email"
+                label="Email"
+                placeholder="you@example.com"
+                autoComplete="email"
+                value={values.email}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                error={errorFor('email')}
+            />
+            <TextField
+                id="message"
                 name="message"
                 label="Message"
-                rules={[
-                    {
-                        required: true,
-                        message: 'Please input your message!',
-                    },
-                    {
-                        min: 10,
-                        message: 'Message must be at least 10 characters long!',
-                    },
-                ]}
+                placeholder="Your message here..."
+                multiline
+                rows={6}
+                maxLength={1000}
+                value={values.message}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                error={errorFor('message')}
+            />
+            <Button type="submit" variant="primary" fullWidth disabled={status === 'sending'}>
+                {status === 'sending' ? 'Sending...' : 'Send message'}
+            </Button>
+            <p
+                className={`contact-form-status contact-form-status-${status}`}
+                role="status"
+                aria-live="polite"
             >
-                <TextArea
-                    rows={6}
-                    placeholder="Your message here..."
-                    showCount
-                    maxLength={1000}
-                />
-            </Form.Item>
-
-            <Form.Item>
-                <Button
-                    type="primary"
-                    htmlType="submit"
-                    size="large"
-                    style={{ width: '100%' }}
-                >
-                    Send Message
-                </Button>
-            </Form.Item>
-        </Form>
+                {status === 'success' && 'Message sent successfully!'}
+                {status === 'error' && 'Failed to send message. Please try again.'}
+            </p>
+        </form>
     );
+};
+
+ContactForm.propTypes = {
+    onSubmit: PropTypes.func.isRequired
 };
 
 export default ContactForm;

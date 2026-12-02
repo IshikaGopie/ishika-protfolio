@@ -23,7 +23,7 @@ const INFO_CARDS = [
 const BIO =
     'Software developer in the final year of an MSc in Data Science. I specialize in full-stack ' +
     'development with a strong passion for backend work, and I’m confident with Go, Vue, React, ' +
-    'JavaScript and Python. I build robust, data-driven software that makes a difference.';
+    'JavaScript and Python and many other technologies.';
 
 const Home = () => {
     return (
