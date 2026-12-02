@@ -1,0 +1,42 @@
+.hero-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    padding: 8px;
+}
+
+.hero-intro-greeting {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    color: #9aa3b8;
+}
+
+.hero-intro-name {
+    margin: 0;
+    font-size: clamp(44px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.hero-intro-name-accent {
+    color: #8b93ff;
+}
+
+.hero-intro-bio {
+    max-width: 620px;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.65;
+    color: #9aa3b8;
+}
+
+.hero-intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 8px;
+}

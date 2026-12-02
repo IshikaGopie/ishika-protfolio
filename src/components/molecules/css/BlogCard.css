@@ -1,0 +1,59 @@
+.blog-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #0f121a;
+    border: 1px solid #1f2433;
+    border-radius: 24px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.blog-card:hover {
+    border-color: #8b93ff;
+    transform: translateY(-2px);
+}
+
+.blog-card:focus-visible {
+    outline: 2px solid #8b93ff;
+    outline-offset: 3px;
+}
+
+.blog-card-media {
+    aspect-ratio: 16 / 10;
+    background: #161a26;
+    border-bottom: 1px solid #1f2433;
+}
+
+.blog-card-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.blog-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px 28px 28px;
+}
+
+.blog-card-title {
+    flex: 1;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #ffffff;
+}
+
+.blog-card-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #8b93ff;
+}

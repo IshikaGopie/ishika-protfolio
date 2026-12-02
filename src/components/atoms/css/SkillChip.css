@@ -1,0 +1,25 @@
+.skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: #161b28;
+    border: 1px solid #2a3042;
+    color: #e6e9f2;
+    font-size: 15px;
+    font-weight: 500;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.skill-chip:hover {
+    border-color: #7c9cff;
+    background: #1a2133;
+}
+
+.skill-chip-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: block;
+}

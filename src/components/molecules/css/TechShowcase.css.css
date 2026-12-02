@@ -1,0 +1,25 @@
+.tech-showcase {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 40px;
+    background: #0f121a;
+    border: 1px solid #1f2433;
+    border-radius: 24px;
+}
+
+.tech-showcase-image {
+    width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+}
+
+.tech-showcase-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}

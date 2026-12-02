@@ -1,9 +1,24 @@
 html, body, #root {
-    background: #141414 !important;
+    background: #121212 !important;
     min-height: 100vh !important;
     margin: 0;
     padding: 0;
     overscroll-behavior: none;
+}
+
+body {
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
 
 .ant-menu-dark .ant-menu-item-selected,
@@ -17,18 +32,22 @@ html, body, #root {
     border-bottom: none !important;
 }
 
+.ant-menu-dark .ant-menu-item .ant-menu-title-content {
+    color: #9aa3b8;
+    transition: color 0.15s ease;
+}
+
 .ant-menu .ant-menu-item-selected .ant-menu-title-content,
 .ant-menu .ant-menu-item-active .ant-menu-title-content,
 .ant-menu .ant-menu-item:hover .ant-menu-title-content {
-    background: linear-gradient(120deg, #7928CA, #FF0080);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: #8b93ff;
     text-decoration: underline;
     text-underline-offset: 4px;
     text-decoration-thickness: 2px;
 }
 
-.ant-menu-dark .ant-menu-item .ant-menu-title-content {
-    color: rgba(255, 255, 255, 0.85);
+.ant-menu-dark .ant-menu-item:focus-visible {
+    outline: 2px solid #8b93ff;
+    outline-offset: -2px;
+    border-radius: 8px;
 }
