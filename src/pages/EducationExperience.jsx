@@ -42,7 +42,7 @@ const EXPERIENCE = [
         title: 'Mi-ink Limited',
         subtitle: 'Full-stack Developer',
         status: 'Full-time',
-        years: 'September 2025 - Present',
+        years: 'September 2025 - March 2026',
         logo: miink,
         logoAlt: 'Mi-ink logo',
         url: 'https://mi-ink.com/services/'
